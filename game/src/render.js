@@ -10,7 +10,7 @@ import { CARDS } from './cards.js';
 export function render(ctx, st, W, H) {
   updateAnims();
   if (st.screen === 'title') drawTitle(ctx, st, W, H);
-  else if (st.screen === 'map') { drawMap(ctx, st); drawDeckView(ctx, st); drawMute(ctx, st); }
+  else if (st.screen === 'map') { drawMap(ctx, st); drawMute(ctx, st); }
   else if (st.screen === 'combat') { drawCombat(ctx, st, W, H); checkCombatEnd(st); }
   else if (st.screen === 'reward') { drawReward(ctx, st, W, H); }
   else if (st.screen === 'rest') { drawRest(ctx, st, W, H); }
@@ -68,16 +68,21 @@ function drawCombat(ctx, st, W, H) {
   ctx.fillText('Floor ' + (Run.stats.floors+1), 20, 28);
   ctx.fillStyle = '#f59e0b'; ctx.fillText('Gold ' + Run.gold, 150, 28);
   ctx.fillStyle = '#9ca3af'; ctx.fillText('Seed ' + Run.seed, 280, 28);
+  ctx.fillStyle = '#fbbf24'; ctx.fillText('Turn ' + Combat.turn, 400, 28);
   // relics row
+  const relicName = { ward_charm:'Wardstone', ember_core:'Ember Idol', ash_return:'Ash Return' };
   let rx = 470;
   for (const r of Run.relics) {
-    ctx.fillStyle = '#7c3aed'; ctx.fillRect(rx, 8, 28, 28);
+    const nm = relicName[r] || r;
+    ctx.font='bold 10px system-ui';
+    const rw = Math.max(60, ctx.measureText(nm).width + 16);
+    ctx.fillStyle = '#7c3aed'; ctx.fillRect(rx, 8, rw, 28);
     ctx.fillStyle = '#fff'; ctx.font='bold 10px system-ui'; ctx.textAlign='center';
-    ctx.fillText(r.slice(0,3).toUpperCase(), rx+14, 27);
-    rx += 34;
+    ctx.fillText(nm, rx+rw/2, 27);
+    rx += rw + 6;
   }
-  ctx.fillStyle = '#9ca3af'; ctx.font='12px system-ui'; ctx.textAlign='right';
-  ctx.fillText('Turn ' + Combat.turn, W-20, 28);
+  // Turn moved into top bar above
+
 
   // player keeper
   drawKeeper(ctx, 150, H-230, 1.0);
@@ -115,17 +120,33 @@ function drawKeeper(ctx, x, y, scale) {
   ctx.save();
   ctx.translate(x,y);
   ctx.scale(scale,scale);
-  // cloak
+  // ground shadow
+  ctx.fillStyle = 'rgba(0,0,0,0.4)';
+  ctx.beginPath(); ctx.ellipse(0, 48, 38, 10, 0, 0, Math.PI*2); ctx.fill();
+  // cloak body (tapered)
   ctx.fillStyle = '#1c1917';
-  ctx.beginPath(); ctx.moveTo(0,-60); ctx.lineTo(-35,40); ctx.lineTo(35,40); ctx.closePath(); ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(0,-70);
+  ctx.quadraticCurveTo(-42,-10,-34,50);
+  ctx.lineTo(34,50);
+  ctx.quadraticCurveTo(42,-10,0,-70);
+  ctx.fill();
+  // shoulders
+  ctx.fillStyle = '#292524';
+  ctx.fillRect(-40,-45,18,22);
+  ctx.fillRect(22,-45,18,22);
   // hood
-  ctx.fillStyle = '#2a1a1a';
-  ctx.beginPath(); ctx.arc(0,-65,22,0,Math.PI*2); ctx.fill();
-  // lantern
-  ctx.fillStyle = '#fbbf24';
-  ctx.beginPath(); ctx.arc(30,-20,10,0,Math.PI*2); ctx.fill();
-  ctx.fillStyle = 'rgba(251,191,36,0.3)';
-  ctx.beginPath(); ctx.arc(30,-20,22,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle = '#0a0608';
+  ctx.beginPath(); ctx.arc(0,-72,26,0,Math.PI*2); ctx.fill();
+  // face shadow
+  ctx.fillStyle = '#000';
+  ctx.beginPath(); ctx.ellipse(0,-70,16,18,0,0,Math.PI*2); ctx.fill();
+  // lantern in hand
+  const lg = ctx.createRadialGradient(34,-18,2,34,-18,28);
+  lg.addColorStop(0,'rgba(251,191,36,0.45)'); lg.addColorStop(1,'rgba(251,191,36,0)');
+  ctx.fillStyle = lg; ctx.beginPath(); ctx.arc(34,-18,28,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(34,-18,11,0,Math.PI*2); ctx.fill();
+  ctx.strokeStyle = '#7c2d12'; ctx.lineWidth=2; ctx.stroke();
   ctx.restore();
 }
 

@@ -148,7 +148,7 @@ function nodePos(n, map) {
   const rowNodes = map.nodes.filter(x=>x.row===n.row);
   const idx = rowNodes.indexOf(n);
   const count = rowNodes.length;
-  const x = 200 + (idx+0.5)*(900/count) + (count===1?250:0);
+  const x = 640 + (idx - (count-1)/2) * 150;
   const y = 720 - 120 - n.row*60;
   return { x, y };
 }

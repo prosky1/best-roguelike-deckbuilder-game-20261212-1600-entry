@@ -86,9 +86,9 @@ export function drawCard(ctx, card, def, x, y, selected, hover, playable=true) {
   ctx.fillStyle = '#fbbf24'; ctx.fill();
   ctx.fillStyle = '#1c1917'; ctx.font='bold 14px system-ui'; ctx.textAlign='center';
   ctx.fillText(card.upgraded?def.cost:def.cost, -w/2+16, -h/2+21);
-  // name
-  ctx.fillStyle = '#fef3c7'; ctx.font='bold 12px system-ui'; ctx.textAlign='center';
-  ctx.fillText(def.name + (card.upgraded?'+':''), 0, -h/2+28);
+  // name (offset right of cost orb)
+  ctx.fillStyle = '#fef3c7'; ctx.font='bold 11px system-ui'; ctx.textAlign='left';
+  ctx.fillText(def.name + (card.upgraded?'+':''), -w/2+34, -h/2+28);
   // type line
   ctx.fillStyle = rc; ctx.font='bold 9px system-ui';
   ctx.fillText(def.type.toUpperCase(), 0, -h/2+90);

@@ -15,8 +15,8 @@ export function drawMap(ctx, state) {
     const a = map.nodes.find(n=>n.id===e.from);
     const b = map.nodes.find(n=>n.id===e.to);
     const pa = nodePos(a,map), pb = nodePos(b,map);
-    ctx.strokeStyle = (a.visited && b.visited) ? '#f97316' : 'rgba(251,191,36,0.2)';
-    ctx.lineWidth = (a.visited && b.visited) ? 3 : 1.5;
+    ctx.strokeStyle = (a.visited && b.visited) ? '#fbbf24' : 'rgba(251,191,36,0.45)';
+    ctx.lineWidth = (a.visited && b.visited) ? 4 : 2;
     ctx.beginPath(); ctx.moveTo(pa.x,pa.y); ctx.lineTo(pb.x,pb.y); ctx.stroke();
   }
   // nodes
@@ -29,8 +29,8 @@ export function drawMap(ctx, state) {
     let r = 20;
     if (reachable) r = 20 + Math.sin(Date.now()/200)*3;
     ctx.beginPath(); ctx.arc(p.x,p.y,r,0,Math.PI*2);
-    ctx.fillStyle = n.visited ? c : (reachable ? c : '#2a2a2a');
-    if (!n.visited && !reachable) ctx.fillStyle = '#1f2937';
+    ctx.fillStyle = n.visited ? c : (reachable ? c : '#4b5563');
+    if (!n.visited && !reachable) ctx.fillStyle = '#374151';
     ctx.fill();
     ctx.strokeStyle = n === state.currentNode ? '#fff' : (reachable ? '#fbbf24' : 'rgba(255,255,255,0.3)');
     ctx.lineWidth = n === state.currentNode ? 3 : 1.5;

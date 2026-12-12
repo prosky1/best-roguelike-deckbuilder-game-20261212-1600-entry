@@ -12,6 +12,8 @@ export function shotScene(name, st) {
     st.currentNode = st.map.nodes.find(x=>x.row===2);
     if (st.currentNode) st.currentNode.visited = true;
     Run.relics = ['ward_charm','ember_core'];
+    Run.gold = 37;
+    Run.stats.floors = 3;
     startCombat(['brute','curser'], Run.rng);
     // varied hand
     Combat.hand = [
@@ -28,7 +30,8 @@ export function shotScene(name, st) {
     // intents
     Combat.enemies[0].intent = { type:'burn', value:7, label:'BURNS 7' };
     if (Combat.enemies[1]) Combat.enemies[1].intent = { type:'curse', value:1, label:'CURSE: Ash Wisp' };
-    Combat.damageNumbers.push({ x: Combat.enemies[0].renderX, y: Combat.enemies[0].renderY, val: 8, t: 1.0, color: '#fbbf24' });
+    Combat.damageNumbers.push({ x: Combat.enemies[0].renderX, y: Combat.enemies[0].renderY-40, val: '-8', t: 1.0, color: '#ef4444' });
+    Combat.damageNumbers.push({ x: 1070, y: 720-95-40, val: 'BURNED 2', t: 1.0, color: '#f97316' });
     st.screen = 'combat';
   } else if (n === 'map' || n === '2') {
     initRun('1'); st.rng = Run.rng;
@@ -48,6 +51,8 @@ export function shotScene(name, st) {
     initRun('1'); st.rng = Run.rng;
     st.map = generateMap(Run.rng); Run.map = st.map;
     Run.relics = ['ward_charm','ember_core','ash_return'];
+    Run.gold = 64;
+    Run.stats.floors = 7;
     startCombat(['boss','ashling'], Run.rng);
     Combat.hand = [
       { id:'kindle', upgraded:true },
