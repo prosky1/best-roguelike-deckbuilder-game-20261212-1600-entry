@@ -149,7 +149,7 @@ function nodePos(n, map) {
   const idx = rowNodes.indexOf(n);
   const count = rowNodes.length;
   const x = 200 + (idx+0.5)*(900/count) + (count===1?250:0);
-  const y = 120 + n.row*60;
+  const y = 720 - 120 - n.row*60;
   return { x, y };
 }
 export { nodePos };
@@ -236,6 +236,7 @@ function randomCard(rng) {
   return rng.pick(ids);
 }
 
+if (typeof window !== 'undefined') window.__enterNode = enterNode;
 function gradeRun() {
   const s = Run.stats;
   if (s.floors >= 8) return 'S';

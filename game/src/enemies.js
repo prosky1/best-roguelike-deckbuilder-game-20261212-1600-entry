@@ -20,10 +20,10 @@ export function makeEnemy(type, rng) {
 export function rollIntent(e, rng) {
   const r = rng ? rng.next() : Math.random();
   if (e.type === 'ashling') {
-    const opts = [{type:'attack',value:5,label:'ATTACK 5'},{type:'attack',value:7,label:'ATTACK 7'},{type:'ward',value:4,label:'WARD +4'}];
+    const opts = [{type:'attack',value:4,label:'ATTACK 4'},{type:'attack',value:5,label:'ATTACK 5'},{type:'ward',value:4,label:'WARD +4'}];
     e.intent = opts[Math.floor(r*opts.length)];
   } else if (e.type === 'emberimp') {
-    const opts = [{type:'attack',value:6,label:'ATTACK 6'},{type:'curse',value:1,label:'CURSE: Ash Wisp'},{type:'burn',value:1,label:'BURN 1'}];
+    const opts = [{type:'attack',value:4,label:'ATTACK 4'},{type:'curse',value:1,label:'CURSE: Ash Wisp'},{type:'burn',value:1,label:'BURN 1'}];
     e.intent = opts[Math.floor(r*opts.length)];
   } else if (e.type === 'warder') {
     const opts = [{type:'ward',value:6,label:'WARD +6'},{type:'attack',value:4,label:'ATTACK 4'},{type:'attack',value:5,label:'ATTACK 5'}];
@@ -32,29 +32,28 @@ export function rollIntent(e, rng) {
     const opts = [{type:'attack',value:4,label:'ATTACK 4'},{type:'steal',value:1,label:'STEAL 1 ENERGY'},{type:'attack',value:6,label:'ATTACK 6'}];
     e.intent = opts[Math.floor(r*opts.length)];
   } else if (e.type === 'curser') {
-    const opts = [{type:'curse',value:1,label:'CURSE: Ash Wisp'},{type:'attack',value:5,label:'ATTACK 5'},{type:'burn',value:2,label:'BURN 2'}];
+    const opts = [{type:'curse',value:1,label:'CURSE: Ash Wisp'},{type:'attack',value:5,label:'ATTACK 5'},{type:'burn',value:1,label:'BURN 1'}];
     e.intent = opts[Math.floor(r*opts.length)];
   } else if (e.type === 'brute') {
-    const opts = [{type:'attack',value:8,label:'ATTACK 8'},{type:'attack',value:6,label:'ATTACK 6'},{type:'ward',value:5,label:'WARD +5'}];
+    const opts = [{type:'attack',value:6,label:'ATTACK 6'},{type:'attack',value:5,label:'ATTACK 5'},{type:'ward',value:5,label:'WARD +5'}];
     e.intent = opts[Math.floor(r*opts.length)];
   } else if (e.type === 'elite_brute') {
-    const opts = [{type:'attack',value:9,label:'ATTACK 9'},{type:'burn',value:2,label:'BURN 2'},{type:'attack',value:12,label:'ATTACK 12'}];
+    const opts = [{type:'attack',value:7,label:'ATTACK 7'},{type:'burn',value:1,label:'BURN 1'},{type:'attack',value:9,label:'ATTACK 9'}];
     e.intent = opts[Math.floor(r*opts.length)];
   } else if (e.type === 'elite_knight') {
     const opts = [{type:'ward',value:8,label:'WARD +8'},{type:'attack',value:6,label:'ATTACK 6'},{type:'expose',value:2,label:'EXPOSE 2'}];
     e.intent = opts[Math.floor(r*opts.length)];
   } else if (e.type === 'boss') {
-    // phase based on hp
     if (e.hp > e.maxHp*0.5) {
-      const opts = [{type:'attack',value:12,label:'ATTACK 12'},{type:'ward',value:10,label:'WARD +10'},{type:'burn',value:2,label:'BURN 2'}];
+      const opts = [{type:'attack',value:9,label:'ATTACK 9'},{type:'ward',value:10,label:'WARD +10'},{type:'burn',value:1,label:'BURN 1'}];
       e.intent = opts[Math.floor(r*opts.length)];
     } else if (e.hp > e.maxHp*0.25) {
-      const opts = [{type:'attack',value:16,label:'ATTACK 16'},{type:'burn',value:3,label:'BURN 3'},{type:'curse',value:1,label:'CURSE: Ash Wisp'}];
+      const opts = [{type:'attack',value:12,label:'ATTACK 12'},{type:'burn',value:1,label:'BURN 1'},{type:'curse',value:1,label:'CURSE: Ash Wisp'}];
       e.intent = opts[Math.floor(r*opts.length)];
     } else {
-      const opts = [{type:'attack',value:20,label:'ATTACK 20'},{type:'burn',value:4,label:'BURN 4'}];
+      const opts = [{type:'attack',value:15,label:'ATTACK 15'},{type:'burn',value:2,label:'BURN 2'}];
       e.intent = opts[Math.floor(r*opts.length)];
     }
   }
-  if (!e.intent) e.intent = {type:'attack',value:5,label:'ATTACK 5'};
+  if (!e.intent) e.intent = {type:'attack',value:4,label:'ATTACK 4'};
 }

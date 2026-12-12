@@ -28,10 +28,12 @@ export function initRun(seedStr) {
   Run.stats = { floors:0, cardsBurned:0, ashRestored:0, turns:0, damageDealt:0 };
   // starter deck
   Run.deck = [];
-  for (let i = 0; i < 5; i++) Run.deck.push({ id:'strike', upgraded:false });
-  for (let i = 0; i < 4; i++) Run.deck.push({ id:'ward', upgraded:false });
+  for (let i = 0; i < 6; i++) Run.deck.push({ id:'strike', upgraded:false });
+  for (let i = 0; i < 5; i++) Run.deck.push({ id:'ward', upgraded:false });
   Run.deck.push({ id:'kindle', upgraded:false });
   Run.deck.push({ id:'draw2', upgraded:false });
+  Run.deck.push({ id:'ignite', upgraded:false });
+  Run.deck.push({ id:'ember', upgraded:false });
   Run.ash = [];
   Run.discard = [];
   Run.draw = [];
@@ -41,3 +43,4 @@ export function initRun(seedStr) {
 }
 
 export function cloneCard(c) { return { id: c.id, upgraded: c.upgraded }; }
+if (typeof window !== 'undefined') window.__Run = Run;

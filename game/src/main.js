@@ -27,11 +27,14 @@ export const state = {
   muted: false,
   stats: null,
   grade: '',
+  mouseX: 640, mouseY: 360,
   W, H,
 };
 
 window.__state = state;
 window.__combat = Combat;
+window.__playCard = playCard;
+window.__endTurn = endTurn;
 
 function boot() {
   initAudio();
@@ -63,6 +66,11 @@ canvas.addEventListener('click', (e) => {
   const x = (e.clientX-rect.left)*(W/rect.width);
   const y = (e.clientY-rect.top)*(H/rect.height);
   handleClick(x, y, state);
+});
+canvas.addEventListener('mousemove', (e) => {
+  const rect = canvas.getBoundingClientRect();
+  state.mouseX = (e.clientX-rect.left)*(W/rect.width);
+  state.mouseY = (e.clientY-rect.top)*(H/rect.height);
 });
 
 boot();
