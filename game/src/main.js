@@ -23,7 +23,9 @@ export const state = {
   combatEnemies: [],
   rewardCards: [],
   message: '',
-  deckViewOpen: false,
+  overlay: null, // 'map' | 'codex' | 'help' | 'deck'
+  event: null,
+  lastRelic: null,
   muted: false,
   stats: null,
   grade: '',

@@ -1,63 +1,52 @@
-import { Run } from './run-state.js';
+// The Ember Road: 12 floors, 3 acts of 4. Act gates are elites at
+// floors 4 and 8; the Cold Hearth waits at floor 12. Rest before the
+// boss is guaranteed so a run is lost by choices, not by map luck.
+export const FLOORS = 12;
+export function actOf(floor){ return Math.min(3, Math.floor((floor-1)/4)+1); }
+export const ACT_NAMES = ['The Ashen Nave','The Cinder Choir','The Cold Hearth'];
 
 export function generateMap(rng) {
-  const rows = 9; // 0..8
-  const nodes = [];
-  const edges = [];
-  // number of nodes per row
-  const counts = [1,2,2,3,2,3,2,2,1];
-  let idCounter = 0;
-  const rowNodes = [];
+  const rows = FLOORS;
+  const counts = [1,2,3,2, 2,3,2,2, 3,2,2,1];
+  const nodes = [], edges = [], rowNodes = [];
+  let id = 0;
   for (let r = 0; r < rows; r++) {
-    const c = counts[r];
     const arr = [];
-    for (let i = 0; i < c; i++) {
-      const type = (r === 0) ? 'fight' : (r === 8) ? 'boss' : pickType(r, i, rng);
-      const n = { id: idCounter++, row: r, col: i, type, visited: false };
-      nodes.push(n);
-      arr.push(n);
+    for (let i = 0; i < counts[r]; i++) {
+      const type = r===0 ? 'fight'
+        : r===rows-1 ? 'boss'
+        : r===rows-2 ? (i===0 ? 'rest' : 'elite')
+        : (r===3 || r===7) && i===0 ? 'elite'
+        : pickType(r, rng);
+      const n = { id:id++, row:r, col:i, type, visited:false };
+      nodes.push(n); arr.push(n);
     }
     rowNodes.push(arr);
   }
-  // edges: connect each node to 1-2 nodes in next row with adjacent cols
-  for (let r = 0; r < rows - 1; r++) {
-    const cur = rowNodes[r];
-    const next = rowNodes[r+1];
+  for (let r = 0; r < rows-1; r++) {
+    const cur = rowNodes[r], next = rowNodes[r+1];
     for (let i = 0; i < cur.length; i++) {
-      // connect to i and maybe i+1 clamped
-      const targets = new Set();
-      const base = Math.min(i, next.length-1);
-      targets.add(base);
-      if (rng.next() < 0.6 && base+1 < next.length) targets.add(base+1);
-      if (i > 0 && rng.next() < 0.3) targets.add(i-1);
-      for (const t of targets) {
-        edges.push({ from: cur[i].id, to: next[t].id });
-      }
+      const targets = new Set([Math.min(i, next.length-1)]);
+      if (rng.next() < 0.65 && i+1 < next.length) targets.add(i+1);
+      if (i > 0 && rng.next() < 0.35) targets.add(i-1);
+      for (const t of targets) edges.push({ from:cur[i].id, to:next[t].id });
     }
-    // ensure every next node has at least one incoming
-    for (const n of next) {
-      if (!edges.some(e => e.to === n.id)) {
-        const from = cur[Math.min(n.col, cur.length-1)];
-        edges.push({ from: from.id, to: n.id });
-      }
-    }
+    for (const n of next)
+      if (!edges.some(e=>e.to===n.id))
+        edges.push({ from:cur[Math.min(n.col,cur.length-1)].id, to:n.id });
   }
   return { nodes, edges, rows };
 }
-
-function pickType(r, i, rng) {
+function pickType(r, rng){
   const roll = rng.next();
-  if (r === 7) return rng.next() < 0.5 ? 'elite' : 'fight';
-  if (roll < 0.35) return 'fight';
-  if (roll < 0.55) return 'event';
-  if (roll < 0.7) return 'rest';
-  if (roll < 0.82) return 'treasure';
-  if (roll < 0.9) return 'elite';
+  if (roll < 0.38) return 'fight';
+  if (roll < 0.56) return 'event';
+  if (roll < 0.70) return 'rest';
+  if (roll < 0.83) return 'treasure';
+  if (roll < 0.92) return 'elite';
   return 'fight';
 }
-
-export function availableNext(map, nodeId) {
-  return map.edges.filter(e => e.from === nodeId).map(e => map.nodes.find(n=>n.id===e.to));
+export function availableNext(map, nodeId){
+  return map.edges.filter(e=>e.from===nodeId).map(e=>map.nodes.find(n=>n.id===e.to));
 }
-
-export function nodeById(map, id) { return map.nodes.find(n=>n.id===id); }
+export function nodeById(map, id){ return map.nodes.find(n=>n.id===id); }

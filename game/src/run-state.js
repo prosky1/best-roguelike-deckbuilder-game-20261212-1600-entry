@@ -3,7 +3,7 @@ import { RNG, hashSeed } from './random.js';
 export const Run = {
   seed: 1,
   rng: null,
-  floor: 0, // current row index 0..7, boss at 8
+  floor: 0, // current row index 0..11, boss at 11 (12 floors, 3 acts)
   node: null, // current map node id
   map: null, // {nodes:[], edges:[]}
   deck: [], // card instances {id, upgraded}
@@ -34,6 +34,8 @@ export function initRun(seedStr) {
   Run.deck.push({ id:'draw2', upgraded:false });
   Run.deck.push({ id:'ignite', upgraded:false });
   Run.deck.push({ id:'ember', upgraded:false });
+  Run.deck.push({ id:'rekindle', upgraded:false });
+  Run.deck.push({ id:'sweep', upgraded:false });
   Run.ash = [];
   Run.discard = [];
   Run.draw = [];

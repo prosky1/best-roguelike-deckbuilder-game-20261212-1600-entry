@@ -1,0 +1,45 @@
+// 12 events, each a real two-choice trade executed by applyEventChoice.
+// Effect keys: gold, burnDeck (cards lost to Ash), gainCard, upgrade,
+// relic, restoreAsh, removeCurse, deckCard (random reward-pool card).
+export const EVENTS = [
+  { name:'Cinder Merchant', text:'A merchant weighs your deck like a purse. "Cards burn so well."',
+    a:{ label:'+30 Gold, burn 1 card', fx:{ gold:30, burnDeck:1 } },
+    b:{ label:'Gain a Ward card', fx:{ gainCard:'ward' } } },
+  { name:'Cold Shrine', text:'Blue fire. It offers to remember what you have lost.',
+    a:{ label:'Restore 4 Ash to deck', fx:{ restoreAsh:4 } },
+    b:{ label:'+20 Gold', fx:{ gold:20 } } },
+  { name:'The Toll Bell', text:'Ring it and something answers. Pay it and nothing does.',
+    a:{ label:'Ring: gain a relic, burn 2', fx:{ relic:1, burnDeck:2 } },
+    b:{ label:'Pay 15 gold, upgrade a card', fx:{ gold:-15, upgrade:1 } } },
+  { name:'Ash Confessional', text:'Whisper a curse through the grate. It keeps it.',
+    a:{ label:'Remove a curse from deck', fx:{ removeCurse:1 } },
+    b:{ label:'Gain a Kindle card', fx:{ gainCard:'kindle' } } },
+  { name:'Flooded Vault', text:'Gold under black water. Your deck is the only dry thing here.',
+    a:{ label:'+45 Gold, burn 2 cards', fx:{ gold:45, burnDeck:2 } },
+    b:{ label:'Take a random card', fx:{ deckCard:1 } } },
+  { name:'Keeper Statue', text:'The statue holds a lantern out. It is lit. It was not lit before.',
+    a:{ label:'Take the lantern: relic', fx:{ relic:1 } },
+    b:{ label:'Rest: restore 3 Ash', fx:{ restoreAsh:3 } } },
+  { name:'Burning Library', text:'Every book is one page from ash. Read fast.',
+    a:{ label:'Upgrade 2 cards, burn 1', fx:{ upgrade:2, burnDeck:1 } },
+    b:{ label:'Gain a Draw card', fx:{ gainCard:'draw2' } } },
+  { name:'Wisp Market', text:'Wisps trade in futures. Yours is negotiable.',
+    a:{ label:'Gain an Ember card', fx:{ gainCard:'ember' } },
+    b:{ label:'+25 Gold, gain Ash Wisp', fx:{ gold:25, gainCard:'ashwisp' } } },
+  { name:'Iron Confessor', text:'It does not forgive. It reforges.',
+    a:{ label:'Upgrade a card', fx:{ upgrade:1 } },
+    b:{ label:'Gain a Bastion card', fx:{ gainCard:'bastion' } } },
+  { name:'The Long Stair', text:'Steps of packed ash. Each one remembers a card.',
+    a:{ label:'Climb: restore 5 Ash', fx:{ restoreAsh:5 } },
+    b:{ label:'Search: +35 Gold', fx:{ gold:35 } } },
+  { name:'Saint of Embers', text:'She offers fire that only burns what you point at.',
+    a:{ label:'Gain Ash Storm', fx:{ gainCard:'ashstorm' } },
+    b:{ label:'Gain Salvage', fx:{ gainCard:'salvage' } } },
+  { name:'Silent Choir', text:'Mouths open. No sound. The deck in your hand feels heavier.',
+    a:{ label:'Listen: random card + upgrade', fx:{ deckCard:1, upgrade:1 } },
+    b:{ label:'Leave: +15 Gold', fx:{ gold:15 } } },
+];
+export const EVENT_COUNT = EVENTS.length; // 12
+export function pickEvent(rng, floor){
+  return EVENTS[Math.abs((floor * 7 + Math.floor(rng.next() * EVENTS.length))) % EVENTS.length];
+}
